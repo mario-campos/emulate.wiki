@@ -39,25 +39,31 @@ packer build openbsd-7.0
 ```
 
 3. Commit the changes to the local git repository.
-4. Create a git tag and release from the new commit(s):
-
-```shell
-gh release create openbsd-7.0_0.1.3 packer_default_virtualbox.box
-```
-5. Generate the SHA256 checksum of the new box.
-
-```shell
-shasum -a 256 packer_default_virtualbox.box
-```
-6. Update _Vagrantfile_, modifying `box_download_checksum` and `box_url` with the new SHA256 checksum and URLs, respectively.
-7. Commit the changes to _Vagrantfile_.
-8. Push the commits:
+4. Push the commits:
 
 ```shell
 git push origin main
 ```
 
-9. Update the `v1` git tag to make the change visible to users:
+5. Create a git tag and release from the new commit(s):
+
+```shell
+gh release create openbsd-7.0_0.1.3 packer_default_virtualbox.box
+```
+6. Generate the SHA256 checksum of the new box.
+
+```shell
+shasum -a 256 packer_default_virtualbox.box
+```
+7. Update _Vagrantfile_, modifying `box_download_checksum` and `box_url` with the new SHA256 checksum and URLs, respectively.
+8. Commit the changes to _Vagrantfile_.
+9. Push the commit(s) once more:
+
+```shell
+git push origin main
+```
+
+10. Update the `v1` git tag to make the change visible to users:
 
 ```shell
 git tag -f v1
