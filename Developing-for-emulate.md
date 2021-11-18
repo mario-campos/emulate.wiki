@@ -67,5 +67,5 @@ git push origin main
 
 ```shell
 git tag -f v1
-git push origin v1
+git push -f origin v1
 ```
