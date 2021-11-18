@@ -5,7 +5,7 @@
 - *BASH_ENV*
   - This file is a Bash shell script that does a few things, but most importantly, it "steals" control of the `bash` process that is executed whenever a `run` step is evaluated. It's important that we "hijack" it (with the use of the `BASH_ENV` environment variable), because it allows us to proxy the contents of the `run` step to the VM, rather than run it in the runner host.
 - _$OS-$OS_VERSION_
-  - These directories contain all of the scripts/code necessary to build and run the Vagrant box. Note that this directory contains files for both creating the Vagrant box of the same name, and also for booting a Vagrant VM for said box later.
+  - These directories contain all of the scripts/code necessary to build and run the Vagrant box. Note that these directories contains files for both creating the Vagrant box of the same name (with Packer), and also for booting a Vagrant VM for said box later (with Vagrant). Although the files share the same directory, it is only for convenience.
 - _$OS-$OS_VERSION/.pkr.hcl_
   - This file is the Packer template file which defines the steps and commands necessary to build the Vagrant box for $OS-$OS_VERSION. Note that this file, and any other files it references, are only relevant for building the Vagrant box that will be subsequently downloaded and spun up.
 - _$OS-$OS_VERSION/Vagrantfile_
