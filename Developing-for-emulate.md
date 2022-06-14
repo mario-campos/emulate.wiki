@@ -21,14 +21,6 @@
 
 Ensure that you are fully authenticated to both GitHub and Vagrant Cloud. For Vagrant Cloud, the environment variable `VAGRANT_CLOUD_TOKEN` should be set. For GitHub, ensure that `gh auth status` is successful.
 
-## Debugging
-
-To view the VirtualBox GUI when building with Packer, set the `headless` variable to `false` like so:
-
-```shell
-packer build -var headless=false openbsd-7.0
-```
-
 ## New Release
 
 1. Make any changes to release files, such as to _.pkr.hcl_, that might impact the new Vagrant box.
