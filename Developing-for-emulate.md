@@ -24,40 +24,54 @@ Ensure that you are fully authenticated to both GitHub and Vagrant Cloud. For Va
 ## New Release
 
 1. Make any changes to release files, such as to _.pkr.hcl_, that might impact the new Vagrant box.
-2. Build the new Vagrant box and upload it to Vagrant Cloud:
+2. Build the new Vagrant box:
 
 ```shell
 packer build openbsd-7.0
 ```
 
-3. Commit the changes to the local git repository.
-4. Push the commits:
+3. Test the new box:
 
 ```shell
-git push origin main
+vagrant box add packer_default_virtualbox.box --name test
+cp openbsd-7.0/Vagrantfile /tmp/
+# edit /tmp/Vagrantfile so that config.vm.box references "test"
+cd /tmp
+vagrant up
+# test out the new box
+vagrant destroy
+vagrant box remove test
 ```
 
-5. Create a git tag and release from the new commit(s):
-
-```shell
-gh release create openbsd-7.0_0.1.3 packer_default_virtualbox.box
-```
-6. Generate the SHA256 checksum of the new box.
+4. Generate the SHA256 checksum of the new box.
 
 ```shell
 shasum -a 256 packer_default_virtualbox.box
 ```
-7. Update _Vagrantfile_, modifying `box_download_checksum` and `box_url` with the new SHA256 checksum and URLs, respectively.
-8. Commit the changes to _Vagrantfile_.
-9. Push the commit(s) once more:
+
+5. Upload the new box to Vagrant Cloud.
+
+6. Update _Vagrantfile_, modifying `box_download_checksum` and `box_url` with the new SHA256 checksum and URLs, respectively. Be mindful of the URL for the GitHub emulate release. Make sure that the git tag matches the URL here, otherwise you'll need to fix this URL later.
+
+7. Commit the changes to the local git repository.
+
+8. Create/update git tags for the new release:
+
+```shell
+git tag openbsd-7.0_0.1.3  # ${OS}-${OS_VERSION}_${EMULATE_OS_RELEASE}
+git tag -f v1
+```
+
+9. Push the commits and tags:
 
 ```shell
 git push origin main
+git push origin openbsd-7.0_0.1.3
+git push -f origin v1
 ```
 
-10. Update the `v1` git tag to make the change visible to users:
+10. Create a release from the new tag:
 
 ```shell
-git tag -f v1
-git push -f origin v1
+gh release create openbsd-7.0_0.1.3 packer_default_virtualbox.box
 ```
